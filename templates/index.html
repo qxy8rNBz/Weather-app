@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+
+    <!-- ✅ CSS must be inside head -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- ✅ FORM ALWAYS VISIBLE -->
+
+<div class='container'>
+  <form method="POST">
+    <input type='text' name='city' placeholder="Enter City" required>
+    <button type='submit'>Search</button>
+  </form>
+
+  {% if forecast %}
+    <div class='forecast'>
+      {% for item in forecast %}
+        <div class='card'>
+          <p>⏱️{{item.time}}</p>
+          <p>🌡️{{item.temp}}</p>
+          <p>{{item.desc}}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+<!-- Toggle button -->
+<button class='toggle-btn' onclick="togglemode()">Toggle Mode</button>
+</div>
+
+<script>
+function togglemode(){
+    document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
